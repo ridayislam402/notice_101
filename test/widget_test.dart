@@ -251,4 +251,23 @@ void main() {
 
     expect(find.text('No notices yet'), findsOneWidget);
   });
+
+  testWidgets(
+    'switching locale to Bangla updates UI without localization errors',
+    (tester) async {
+      final repo = _WidgetTestNoticeRepository();
+
+      await pumpApp(tester, repo);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Notices'), findsOneWidget);
+
+      await tester.tap(find.text('বাং'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('নোটিশসমূহ'), findsOneWidget);
+      expect(find.text('ক্লাসের সময় পরিবর্তন'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
